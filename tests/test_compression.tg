@@ -5,8 +5,8 @@ Run: daomai run tests/test_compression.tg with --path for this repo, tigr-deflat
 
 from base64 import b64_decode
 from compression import gzip_compress_bytes, gzip_compress_level, gzip_decompress, gzip_decompress_bytes, zlib_compress_bytes, zlib_compress_level, zlib_decompress_bytes
-from compression_checks import adler32_range, crc32_range
-from compression_stream import GzipDecoder, GzipEncoder, ZlibDecoder, ZlibEncoder, gzip_decoder, gzip_encoder, gzip_header_length, zlib_decoder, zlib_encoder
+from compression.compression_checks import adler32_range, crc32_range
+from compression.compression_stream import GzipDecoder, GzipEncoder, ZlibDecoder, ZlibEncoder, gzip_decoder, gzip_encoder, gzip_header_length, zlib_decoder, zlib_encoder
 
 
 def text(s: str) -> list[int]:

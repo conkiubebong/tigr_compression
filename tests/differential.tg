@@ -2,13 +2,13 @@
 
   decode CORPUS REF   decode every REF/NAME.Ln.zlib and .gz (made by the reference) with one-shot and chunked decoders
   encode CORPUS OUT   write OUT/NAME.Ln.zlib and .gz for levels 0, 1, 6 and 9 for the reference to verify
-Build the references from ../tigr-deflate/tests/reference (see README).
+Build the references from ../tigr-deflate/tests/reference (see tests/run_tests.ps1).
 """
 
 import fs
 import sys
 from compression import gzip_compress_level, gzip_decompress_bytes, zlib_compress_level, zlib_decompress_bytes
-from compression_stream import gzip_decoder, gzip_encoder, zlib_decoder, GzipDecoder, GzipEncoder, ZlibDecoder
+from compression.compression_stream import gzip_decoder, gzip_encoder, zlib_decoder, GzipDecoder, GzipEncoder, ZlibDecoder
 
 LEVELS: list[int] = [0, 1, 6, 9]
 

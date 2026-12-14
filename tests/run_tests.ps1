@@ -1,4 +1,4 @@
-﻿# Run the tigr-compression tests from a clean checkout.
+# Run the tigr-compression tests from a clean checkout.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_tests.ps1 [-Daomai PATH] [-Differential] [-Rust]
 #
@@ -16,7 +16,6 @@ foreach ($sibling in 'tigr-deflate', 'tigr-base64', 'tigr-bytesutil') {
     $dir = Join-Path $parent $sibling
     if (Test-Path $dir) { $paths += @('--path', $dir) }
 }
-$paths += @('--path', (Join-Path $parent 'tigr-bytesutil\bytes_utils\exports'))
 $exe = if ($IsLinux) { '' } else { '.exe' }
 function Build-Run([string]$Source, [string[]]$Arguments = @()) {
     $out = Join-Path $work ([IO.Path]::GetFileNameWithoutExtension($Source) + $exe)

@@ -7,7 +7,7 @@ Adler-32 / CRC-32 / ISIZE and raise ValueError on any malformed input.
 
 from compression_checks import adler32_range, crc32_range
 from deflate import Inflater, inflater
-from deflate_encoder import Deflater, deflater
+from deflate.deflate_encoder import Deflater, deflater
 
 _UNLIMITED: int = 9223372036854775807
 _MAX_HEADER: int = 1048576
