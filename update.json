@@ -1,6 +1,10 @@
 {
   "name": "tigr_compression",
   "description": "Streaming zlib and gzip encoders and decoders with CRC-32 and Adler-32 checks and output caps.",
+  "summary": "Gzip (RFC 1952) and zlib (RFC 1950) compression and decompression, one-shot or streaming, with CRC-32/Adler-32 checks and output caps.",
+  "domain": "compression",
+  "use_when": "Compress or decompress gzip or zlib data safely; for raw DEFLATE without headers use tigr_deflate.",
+  "keywords": ["gzip", "zlib", "deflate", "inflate", "compress", "decompress", "rfc 1952", "rfc 1950"],
   "latest": "v0.3.0",
   "versions": {
     "v0.1.5": {

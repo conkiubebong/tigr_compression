@@ -38,7 +38,7 @@ def _put_u32be(out: list[int], value: int) -> None:
 def _check_bytes(data: list[int]) -> None:
     for b in data:
         if b < 0 or b > 255:
-            raise ValueError("tigr-compression: input item is not a byte")
+            raise ValueError("tigr_compression: input item is not a byte")
 
 
 def gzip_header_length(data: list[int]) -> int:
@@ -49,16 +49,16 @@ def gzip_header_length(data: list[int]) -> int:
     """
     n: int = len(data)
     if n >= 1 and data[0] != 31:
-        raise ValueError("tigr-compression: invalid gzip member magic")
+        raise ValueError("tigr_compression: invalid gzip member magic")
     if n >= 2 and data[1] != 139:
-        raise ValueError("tigr-compression: invalid gzip member magic")
+        raise ValueError("tigr_compression: invalid gzip member magic")
     if n >= 3 and data[2] != 8:
-        raise ValueError("tigr-compression: unsupported gzip compression method")
+        raise ValueError("tigr_compression: unsupported gzip compression method")
     if n < 10:
         return -1
     flags: int = data[3]
     if (flags & 224) != 0:
-        raise ValueError("tigr-compression: reserved gzip header flags")
+        raise ValueError("tigr_compression: reserved gzip header flags")
     cursor: int = 10
     if (flags & 4) != 0:
         if n < cursor + 2:
@@ -78,7 +78,7 @@ def gzip_header_length(data: list[int]) -> int:
         if n < cursor + 2:
             return -1
         if (crc32_range(0, data, 0, cursor) & 65535) != data[cursor] + (data[cursor + 1] << 8):
-            raise ValueError("tigr-compression: gzip header CRC mismatch")
+            raise ValueError("tigr_compression: gzip header CRC mismatch")
         cursor += 2
     return cursor
 
@@ -116,7 +116,7 @@ class GzipDecoder:
     def feed(self, data: list[int]) -> list[int]:
         """Decode more of the gzip stream and return the bytes it completes."""
         if self.failed == 1:
-            raise ValueError("tigr-compression: decoder already failed")
+            raise ValueError("tigr_compression: decoder already failed")
         out: list[int] = []
         work: list[int] = data[:]
         try:
@@ -133,7 +133,7 @@ class GzipDecoder:
                     hl: int = gzip_header_length(self.hdr)
                     if hl < 0:
                         if len(self.hdr) > _MAX_HEADER:
-                            raise ValueError("tigr-compression: gzip header too long")
+                            raise ValueError("tigr_compression: gzip header too long")
                         break
                     work = self.hdr[hl:]
                     self.hdr = []
@@ -164,9 +164,9 @@ class GzipDecoder:
                     work = work[take:]
                     if len(self.trailer) == 8:
                         if _u32le(self.trailer, 0) != self.crc:
-                            raise ValueError("tigr-compression: gzip CRC32 trailer mismatch")
+                            raise ValueError("tigr_compression: gzip CRC32 trailer mismatch")
                         if _u32le(self.trailer, 4) != (self.size & 4294967295):
-                            raise ValueError("tigr-compression: gzip ISIZE trailer mismatch")
+                            raise ValueError("tigr_compression: gzip ISIZE trailer mismatch")
                         self.members += 1
                         self.trailer = []
                         self.state = 0
@@ -178,10 +178,10 @@ class GzipDecoder:
     def finish(self) -> None:
         """Verify that the input ended exactly at the end of a member."""
         if self.failed == 1:
-            raise ValueError("tigr-compression: decoder already failed")
+            raise ValueError("tigr_compression: decoder already failed")
         if self.state != 0 or len(self.hdr) != 0 or self.members == 0:
             self.failed = 1
-            raise ValueError("tigr-compression: truncated gzip stream")
+            raise ValueError("tigr_compression: truncated gzip stream")
 
     def finished(self) -> bool:
         """True when at least one member is complete and no member is in progress."""
@@ -198,7 +198,7 @@ class GzipDecoder:
 def gzip_decoder(max_output: int, multi: bool) -> GzipDecoder:
     """Streaming gzip decoder; multi=True reads concatenated members."""
     if max_output < 0:
-        raise ValueError("tigr-compression: invalid output limit")
+        raise ValueError("tigr_compression: invalid output limit")
     d: GzipDecoder = GzipDecoder()
     d.max_output = max_output
     if multi:
@@ -247,7 +247,7 @@ class ZlibDecoder:
     def feed(self, data: list[int]) -> list[int]:
         """Decode more of the zlib stream and return the bytes it completes."""
         if self.failed == 1:
-            raise ValueError("tigr-compression: decoder already failed")
+            raise ValueError("tigr_compression: decoder already failed")
         out: list[int] = []
         work: list[int] = data[:]
         try:
@@ -261,7 +261,7 @@ class ZlibDecoder:
                         cmf: int = self.hdr[0]
                         flg: int = self.hdr[1]
                         if (cmf & 15) != 8 or (cmf >> 4) > 7 or (cmf * 256 + flg) % 31 != 0:
-                            raise ValueError("tigr-compression: invalid zlib header")
+                            raise ValueError("tigr_compression: invalid zlib header")
                         need: int = 2
                         if (flg & 32) != 0:
                             need = 6
@@ -272,15 +272,15 @@ class ZlibDecoder:
                             self.inf.max_distance = self.window
                             if need == 6:
                                 if self.has_dict == 0:
-                                    raise ValueError("tigr-compression: zlib stream needs a preset dictionary")
+                                    raise ValueError("tigr_compression: zlib stream needs a preset dictionary")
                                 if adler32_range(1, self.dictionary, 0, len(self.dictionary)) != _u32be(self.hdr, 2):
-                                    raise ValueError("tigr-compression: zlib dictionary mismatch")
+                                    raise ValueError("tigr_compression: zlib dictionary mismatch")
                                 self.inf.set_dictionary(self.dictionary)
                             work = self.hdr[need:]
                             self.hdr = []
                             self.state = 1
                     elif n == 1 and (self.hdr[0] & 15) != 8:
-                        raise ValueError("tigr-compression: invalid zlib header")
+                        raise ValueError("tigr_compression: invalid zlib header")
                 elif self.state == 1:
                     chunk: list[int] = self.inf.feed(work)
                     work = []
@@ -300,7 +300,7 @@ class ZlibDecoder:
                     work = work[take:]
                     if len(self.trailer) == 4:
                         if _u32be(self.trailer, 0) != self.adler:
-                            raise ValueError("tigr-compression: zlib Adler-32 mismatch")
+                            raise ValueError("tigr_compression: zlib Adler-32 mismatch")
                         self.state = 3
                 else:
                     for b in work:
@@ -314,10 +314,10 @@ class ZlibDecoder:
     def finish(self) -> None:
         """Verify that the stream, including its Adler-32 trailer, is complete."""
         if self.failed == 1:
-            raise ValueError("tigr-compression: decoder already failed")
+            raise ValueError("tigr_compression: decoder already failed")
         if self.state != 3:
             self.failed = 1
-            raise ValueError("tigr-compression: truncated zlib stream")
+            raise ValueError("tigr_compression: truncated zlib stream")
 
     def finished(self) -> bool:
         return self.state == 3
@@ -333,7 +333,7 @@ class ZlibDecoder:
 def zlib_decoder(max_output: int) -> ZlibDecoder:
     """Streaming zlib decoder with a hard output cap."""
     if max_output < 0:
-        raise ValueError("tigr-compression: invalid output limit")
+        raise ValueError("tigr_compression: invalid output limit")
     d: ZlibDecoder = ZlibDecoder()
     d.max_output = max_output
     return d
@@ -358,7 +358,7 @@ class ZlibEncoder:
     def set_dictionary(self, dictionary: list[int]) -> None:
         """Use a preset dictionary (FDICT); the decoder must be given the same bytes."""
         if self.started != 0:
-            raise ValueError("tigr-compression: dictionary must be set before the first feed")
+            raise ValueError("tigr_compression: dictionary must be set before the first feed")
         _check_bytes(dictionary)
         self.dictionary = dictionary[:]
         self.has_dict = 1
@@ -451,17 +451,17 @@ class GzipEncoder:
     def set_header(self, mtime: int, os_code: int, name: list[int], comment: list[int]) -> None:
         """Set the member header fields (name and comment are Latin-1 bytes without NUL)."""
         if self.started != 0:
-            raise ValueError("tigr-compression: header must be set before the first feed")
+            raise ValueError("tigr_compression: header must be set before the first feed")
         if mtime < 0 or mtime > 4294967295 or os_code < 0 or os_code > 255:
-            raise ValueError("tigr-compression: invalid gzip header field")
+            raise ValueError("tigr_compression: invalid gzip header field")
         _check_bytes(name)
         _check_bytes(comment)
         for b in name:
             if b == 0:
-                raise ValueError("tigr-compression: gzip name contains NUL")
+                raise ValueError("tigr_compression: gzip name contains NUL")
         for b in comment:
             if b == 0:
-                raise ValueError("tigr-compression: gzip comment contains NUL")
+                raise ValueError("tigr_compression: gzip comment contains NUL")
         self.mtime = mtime
         self.os_code = os_code
         self.name = name[:]

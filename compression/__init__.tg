@@ -12,10 +12,10 @@ def gzip_decompress_bytes(data: list[int], max_output: int) -> list[int]:
     checksum or size mismatches, and an exceeded output budget.
     """
     if len(data) == 0 or max_output < 0:
-        raise ValueError("tigr-compression: invalid gzip input or output limit")
+        raise ValueError("tigr_compression: invalid gzip input or output limit")
     for byte in data:
         if byte < 0 or byte > 255:
-            raise ValueError("tigr-compression: gzip input contains a non-byte")
+            raise ValueError("tigr_compression: gzip input contains a non-byte")
     dec: GzipDecoder = gzip_decoder(max_output, True)
     out: list[int] = dec.feed(data)
     dec.finish()
@@ -59,16 +59,16 @@ def _utf8_string(data: list[int]) -> str:
             value = first & 7
             minimum = 65536
         elif first >= 128:
-            raise ValueError("tigr-compression: invalid UTF-8 lead byte")
+            raise ValueError("tigr_compression: invalid UTF-8 lead byte")
         if len(data) - cursor <= count:
-            raise ValueError("tigr-compression: truncated UTF-8 sequence")
+            raise ValueError("tigr_compression: truncated UTF-8 sequence")
         for index in range(1, count + 1):
             byte: int = data[cursor + index]
             if byte < 128 or byte > 191:
-                raise ValueError("tigr-compression: invalid UTF-8 continuation byte")
+                raise ValueError("tigr_compression: invalid UTF-8 continuation byte")
             value = (value << 6) | (byte & 63)
         if value < minimum or value > 1114111 or 55296 <= value <= 57343:
-            raise ValueError("tigr-compression: invalid UTF-8 code point")
+            raise ValueError("tigr_compression: invalid UTF-8 code point")
         chars.append(chr(value))
         cursor += count + 1
     return "".join(chars)

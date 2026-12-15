@@ -1,7 +1,7 @@
 ﻿"""CRC-32 (IEEE) and Adler-32 over a range of a byte list, tuned for streaming codecs.
 
 The functions take and return finalized checksums, so they chain exactly like
-`crc32_update` and `adler32_update` in tigr-checksums, but they work on a
+`crc32_update` and `adler32_update` in tigr_checksums, but they work on a
 slice of the buffer without copying and avoid a division per byte.
 """
 

@@ -1,6 +1,6 @@
-"""tigr-compression regression tests (zlib and gzip framing, streaming, limits).
+"""tigr_compression regression tests (zlib and gzip framing, streaming, limits).
 
-Run: daomai run tests/test_compression.tg with --path for this repo, tigr-deflate, tigr-base64 and tigr-bytesutil.
+Run: daomai run tests/test_compression.tg with --path for this repo, tigr_deflate, tigr_base64 and tigr_bytesutil.
 """
 
 from base64 import b64_decode
@@ -275,4 +275,4 @@ test_gzip_header_fields()
 test_zlib_vectors()
 test_streaming()
 test_dictionary_and_limits()
-print("PASS tigr-compression")
+print("PASS tigr_compression")

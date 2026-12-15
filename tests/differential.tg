@@ -1,8 +1,8 @@
-"""Differential driver for tigr-compression against the Go and Rust zlib references.
+"""Differential driver for tigr_compression against the Go and Rust zlib references.
 
   decode CORPUS REF   decode every REF/NAME.Ln.zlib and .gz (made by the reference) with one-shot and chunked decoders
   encode CORPUS OUT   write OUT/NAME.Ln.zlib and .gz for levels 0, 1, 6 and 9 for the reference to verify
-Build the references from ../tigr-deflate/tests/reference (see tests/run_tests.ps1).
+Build the references from ../tigr_deflate/tests/reference (see tests/run_tests.ps1).
 """
 
 import fs

@@ -1,4 +1,4 @@
-﻿"""RFC 1950 zlib framing over the tigr-deflate engine (one-shot API)."""
+﻿"""RFC 1950 zlib framing over the tigr_deflate engine (one-shot API)."""
 
 from compression_stream import ZlibDecoder, ZlibEncoder, zlib_decoder, zlib_encoder
 
@@ -32,15 +32,15 @@ def zlib_decompress_bytes(data: list[int], max_output: int) -> list[int]:
     output limit raises ValueError.
     """
     if len(data) < 6 or max_output < 0:
-        raise ValueError("tigr-compression: invalid zlib input or output limit")
+        raise ValueError("tigr_compression: invalid zlib input or output limit")
     for byte in data:
         if byte < 0 or byte > 255:
-            raise ValueError("tigr-compression: zlib input contains a non-byte")
+            raise ValueError("tigr_compression: zlib input contains a non-byte")
     if (data[1] & 32) != 0:
-        raise ValueError("tigr-compression: preset zlib dictionaries are unsupported")
+        raise ValueError("tigr_compression: preset zlib dictionaries are unsupported")
     dec: ZlibDecoder = zlib_decoder(max_output)
     out: list[int] = dec.feed(data)
     dec.finish()
     if len(dec.unused()) != 0:
-        raise ValueError("tigr-compression: truncated zlib trailer or trailing bytes")
+        raise ValueError("tigr_compression: truncated zlib trailer or trailing bytes")
     return out
