@@ -4,8 +4,17 @@
   "summary": "Gzip (RFC 1952) and zlib (RFC 1950) compression and decompression, one-shot or streaming, with CRC-32/Adler-32 checks and output caps.",
   "domain": "compression",
   "use_when": "Compress or decompress gzip or zlib data safely; for raw DEFLATE without headers use tigr_deflate.",
-  "keywords": ["gzip", "zlib", "deflate", "inflate", "compress", "decompress", "rfc 1952", "rfc 1950"],
-  "latest": "v0.3.0",
+  "keywords": [
+    "gzip",
+    "zlib",
+    "deflate",
+    "inflate",
+    "compress",
+    "decompress",
+    "rfc 1952",
+    "rfc 1950"
+  ],
+  "latest": "v0.3.1",
   "versions": {
     "v0.1.5": {
       "url": "https://github.com/conkiubebong/tigr-compression/releases/download/v0.1.5/tigr-compression-v0.1.5.zip",
@@ -34,6 +43,15 @@
       "date": "2026-12-15",
       "dependencies": {
         "tigr_base64": "v0.2.0",
+        "tigr_deflate": "v0.3.0"
+      }
+    },
+    "v0.3.1": {
+      "url": "https://github.com/conkiubebong/tigr_compression/releases/download/v0.3.1/tigr_compression-v0.3.1.zip",
+      "sha256": "eb5e8e965729f0b70f111c07d438e3b858f5a5e3cda63b2413ca38c179d64392",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_base64": "v0.2.1",
         "tigr_deflate": "v0.3.0"
       }
     }
