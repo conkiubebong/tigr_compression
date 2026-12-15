@@ -1,7 +1,7 @@
 {
   "name": "tigr_compression",
   "description": "Streaming zlib and gzip encoders and decoders with CRC-32 and Adler-32 checks and output caps.",
-  "latest": "v0.2.0",
+  "latest": "v0.3.0",
   "versions": {
     "v0.1.5": {
       "url": "https://github.com/conkiubebong/tigr-compression/releases/download/v0.1.5/tigr-compression-v0.1.5.zip",
@@ -23,13 +23,21 @@
         "tigr-bytesutil": "v0.1.5",
         "tigr-deflate": "v0.2.0"
       }
+    },
+    "v0.3.0": {
+      "url": "https://github.com/conkiubebong/tigr_compression/releases/download/v0.3.0/tigr_compression-v0.3.0.zip",
+      "sha256": "2a12d3c4c2c7f9bfa61b31184db0f9b8375d370cca844a9e61a994f70a6a5c6b",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_base64": "v0.2.0",
+        "tigr_deflate": "v0.3.0"
+      }
     }
   },
   "imports": [
     "compression"
   ],
   "verified_targets": [
-    "windows-x64",
-    "linux-x64"
+    "windows-x64"
   ]
 }
