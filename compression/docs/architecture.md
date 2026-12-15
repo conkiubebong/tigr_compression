@@ -1,6 +1,6 @@
 # Architecture
 
-This module adds the gzip and zlib framing, the checksums and the limits. DEFLATE itself comes from `tigr-deflate`.
+This module adds the gzip and zlib framing, the checksums and the limits. DEFLATE itself comes from `tigr_deflate`.
 
 | File | Contains |
 |---|---|
@@ -26,13 +26,13 @@ main()
 
 ## Dependencies
 
-- `tigr-deflate`: `deflate` and `deflate.deflate_encoder`. The second import needs a `tigr-deflate` with the `deflate/` folder layout.
-- `tigr-base64`: `base64`, for `gzip_decompress`.
-- `tigr-bytesutil`: needed by `tigr-deflate`.
+- `tigr_deflate`: `deflate` and `deflate.deflate_encoder`. The second import needs a `tigr_deflate` with the `deflate/` folder layout.
+- `tigr_base64`: `base64`, for `gzip_decompress`.
+- `tigr_bytesutil`: needed by `tigr_deflate`.
 
 ## Tests
 
-With `tigr-deflate`, `tigr-base64` and `tigr-bytesutil` checked out next to this repository:
+With `tigr_deflate`, `tigr_base64` and `tigr_bytesutil` checked out next to this repository:
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_tests.ps1

@@ -55,10 +55,10 @@ A decoder that raised while decoding is dead: later `feed` or `finish` calls rai
 | List items outside 0 to 255 | encoders and the one-shot decoders |
 | Level other than -1 or 0 to 9 | encoders |
 
-Messages start with `tigr-compression:`, or with `tigr-deflate:` when the error is in the compressed data or an output limit.
+Messages start with `tigr_compression:`, or with `tigr_deflate:` when the error is in the compressed data or an output limit.
 
 ## Troubleshooting
 
 - **The encoder returns empty lists.** Output comes in whole blocks. Call `finish`, or [`flush(2)`](streaming.md#flush).
 - **`zlib_decompress_bytes` fails on a `.gz` file.** Gzip and zlib are different formats; use the `gzip_*` functions.
-- **The build cannot find `deflate_encoder` or `deflate.deflate_encoder`.** The installed `tigr-compression` and `tigr-deflate` use different source layouts. Install releases of both that match; see [Dependencies](architecture.md#dependencies).
+- **The build cannot find `deflate_encoder` or `deflate.deflate_encoder`.** The installed `tigr_compression` and `tigr_deflate` use different source layouts. Install releases of both that match; see [Dependencies](architecture.md#dependencies).

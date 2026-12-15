@@ -2,7 +2,7 @@
 
 ## Capabilities
 
-Install `tigr-compression` with `daomai install tigr-compression`.
+Install `tigr_compression` with `daomai install tigr_compression`.
 
 | Capability | API | Import | Verified targets |
 | --- | --- | --- | --- |
@@ -24,9 +24,9 @@ User documentation: [docs/README.md](docs/README.md).
 
 ## Dependencies
 
-- `__init__.tg` -> `base64` (`tigr-base64`), `compression_stream`, `compression_zlib`
-- `compression_stream.tg` -> `deflate`, `deflate.deflate_encoder` (`tigr-deflate`), `compression_checks`
+- `__init__.tg` -> `base64` (`tigr_base64`), `compression_stream`, `compression_zlib`
+- `compression_stream.tg` -> `deflate`, `deflate.deflate_encoder` (`tigr_deflate`), `compression_checks`
 - `compression_zlib.tg` -> `compression_stream`
-- `tigr-bytesutil` is required at run time by `tigr-deflate` (legacy hexadecimal API).
+- `tigr_bytesutil` is required at run time by `tigr_deflate` (legacy hexadecimal API).
 
-Consumers in the ecosystem that import submodules by their old top-level names (`compression_stream`, `compression_checks`): `tigr-http`, `tigr-tar`. They need `compression.compression_stream` and `compression.compression_checks` with this layout.
+Consumers in the ecosystem that import submodules by their old top-level names (`compression_stream`, `compression_checks`): `tigr_http`, `tigr_tar`. They need `compression.compression_stream` and `compression.compression_checks` with this layout.

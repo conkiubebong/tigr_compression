@@ -1,4 +1,4 @@
-# tigr-compression documentation
+# tigr_compression documentation
 
 - [One-shot functions](one-shot.md): compress or decompress a whole byte list in one call.
 - [Streaming](streaming.md): chunked encoders and decoders, flush, header fields, preset dictionaries.
@@ -14,7 +14,7 @@ Every function takes and returns bytes as a `list[int]` with values 0 to 255.
 | gzip | RFC 1952 member header; CRC-32 and size | `gzip_*` |
 | zlib | 2-byte RFC 1950 header; Adler-32 | `zlib_*` |
 
-There is no API here for raw DEFLATE; that is the job of `tigr-deflate`, which this module is built on.
+There is no API here for raw DEFLATE; that is the job of `tigr_deflate`, which this module is built on.
 
 ## Platforms
 

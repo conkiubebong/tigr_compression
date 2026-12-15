@@ -1,11 +1,11 @@
-﻿# tigr-compression
+﻿# tigr_compression
 
 Gzip (RFC 1952) and zlib (RFC 1950) compression and decompression for Tigr, one-shot or streaming. Decoders verify CRC-32 or Adler-32 and take an output cap against decompression bombs. Tested on Windows x64 and Linux x64.
 
 ## Install
 
 ```
-daomai install tigr-compression
+daomai install tigr_compression
 ```
 
 ## Quick start

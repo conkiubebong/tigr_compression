@@ -1,5 +1,5 @@
 {
-  "name": "tigr-compression",
+  "name": "tigr_compression",
   "description": "Streaming zlib and gzip encoders and decoders with CRC-32 and Adler-32 checks and output caps.",
   "latest": "v0.2.0",
   "versions": {
